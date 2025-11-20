@@ -1,5 +1,6 @@
 #include <QCoreApplication>
 #include "Automaton.h"
+#include "qdebug.h"
 
 int main(int argc, char *argv[])
 {

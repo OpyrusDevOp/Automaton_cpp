@@ -14,6 +14,11 @@ bool State::operator==(const State& other) const
     return m_id == other.m_id && m_isEntry == other.m_isEntry && m_isExit == other.m_isExit;
 }
 
+size_t qHash(const State &key, size_t seed)
+{
+    return qHash(key.getId(), seed) ^ key.isEntry() ^ key.isExit();
+}
+
 // Constructeur de Transition
 Transition::Transition(const State& initialState, const State& lastState, QChar value)
     : m_initialState(initialState), m_lastState(lastState), m_value(value)
@@ -26,6 +31,11 @@ bool Transition::operator==(const Transition& other) const
     return m_initialState == other.m_initialState &&
            m_lastState == other.m_lastState &&
            m_value == other.m_value;
+}
+
+size_t qHash(const Transition &key, size_t seed)
+{
+    return qHash(key.getInitialState(), seed) ^ qHash(key.getLastState(), seed) ^ qHash(key.getValue(), seed);
 }
 
 // Constructeur d'Automaton qui déduit l'alphabet des transitions
@@ -62,7 +72,7 @@ Automaton::Automaton(const QList<State>& states, const QList<Transition>& transi
 
 // Constructeur d'Automaton avec alphabet explicite
 Automaton::Automaton(const QList<State>& states, const QList<Transition>& transitions, const QList<QChar>& alphabet)
-    : m_alphabet(alphabet), m_transitions(transitions)
+    : m_transitions(transitions), m_alphabet(alphabet)
 {
     // Parcours de tous les états pour les ajouter aux dictionnaires appropriés
     for (const State& state : states) {

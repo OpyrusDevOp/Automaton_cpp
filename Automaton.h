@@ -9,7 +9,7 @@
 class State
 {
 public:
-    State(int id = -1, bool isEntry = false, bool isExit = false);
+    explicit State(int id = -1, bool isEntry = false, bool isExit = false);
     
     int getId() const { return m_id; }
     bool isEntry() const { return m_isEntry; }
@@ -22,6 +22,8 @@ private:
     bool m_isEntry;
     bool m_isExit;
 };
+
+size_t qHash(const State &key, size_t seed = 0);
 
 class Transition
 {
@@ -39,6 +41,8 @@ private:
     State m_lastState;
     QChar m_value;
 };
+
+size_t qHash(const Transition &key, size_t seed = 0);
 
 class Automaton
 {
